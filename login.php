@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . 'config.php';
+require_once __DIR__ . '/config.php';
 
 if (isset($_SESSION['user_role'], $_SESSION['ptj_employee_id'], $_SESSION['ptj_id']) && $_SESSION['user_role'] === 'PTJ_EMPLOYEE') {
     header('Location: dashboard.php');
