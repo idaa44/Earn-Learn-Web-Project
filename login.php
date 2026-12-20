@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . 'config.php';
 
 if (isset($_SESSION['user_role'], $_SESSION['ptj_employee_id'], $_SESSION['ptj_id']) && $_SESSION['user_role'] === 'PTJ_EMPLOYEE') {
     header('Location: dashboard.php');
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rememberMe = isset($_POST['remember_me']);
 
     if ($loginId === '' || $password === '') {
-        $errorMsg = 'Sila masukkan ID Staf / E-mel PTJ dan kata laluan.';
+        $errorMsg = 'Please enter your PTJ staff ID or email and password.';
     } else {
         try {
             $empCols = getTableColumns($pdo, 'PTJ_EMPLOYEE');
@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if (empty($whereParts) || !$empPassCol || !$empPtjCol) {
-                $errorMsg = 'Struktur lajur pada jadual PTJ_EMPLOYEE tidak sepadan.';
+                $errorMsg = 'Configuration error: Incomplete column mapping.';
             } else {
                 $selectEmpId = $empIdCol ? "e.`{$empIdCol}` AS emp_id" : "1 AS emp_id";
                 $selectName = $empNameCol ? "e.`{$empNameCol}` AS emp_name" : "'' AS emp_name";
@@ -122,11 +122,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     header('Location: dashboard.php');
                     exit;
                 } else {
-                    $errorMsg = 'ID / E-mel atau kata laluan tidak sah.';
+                    $errorMsg = 'Invalid ID or email and password.';
                 }
             }
         } catch (PDOException $e) {
-            $errorMsg = 'Ralat pangkalan data: ' . $e->getMessage();
+            $errorMsg = 'Database error: ' . $e->getMessage();
         }
     }
 }
@@ -215,12 +215,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <div class="bottom-register">
-          Belum mempunyai akaun PTJ? <a href="register.php">Daftar di sini</a>
+          Don't have a PTJ account? <a href="register.php">Register here</a>
         </div>
       </div>
     </main>
   </div>
 
-  <script src="js/login.js"></script>
+  <script src="login.js"></script>
 </body>
 </html>
