@@ -53,7 +53,7 @@ function ptj_code($name) {                 // "Fakulti Teknologi Maklumat dan Ko
 
 // ---- small pieces of HTML ----
 function icon($name) {                     // icons are image files in the icons/ folder
-    $url = 'url(../icons/' . $name . '.svg)';
+    $url = 'url(../ptj_icons/' . $name . '.svg)';
     return '<span class="ic" style="-webkit-mask-image:' . $url . ';mask-image:' . $url . '"></span>';
 }
 function badge($status) { return '<span class="badge ' . strtolower($status) . '">' . e($status) . '</span>'; }
