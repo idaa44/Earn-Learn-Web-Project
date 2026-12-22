@@ -7,7 +7,7 @@ if (
     isset($_SESSION['user_role'], $_SESSION['ptj_employee_id'], $_SESSION['ptj_id'])
     && $_SESSION['user_role'] === 'PTJ_EMPLOYEE'
 ) {
-    header('Location: ptj_dashboard.php');
+    header('Location: PTJ/ptj_dashboard.php');
     exit;
 }
 

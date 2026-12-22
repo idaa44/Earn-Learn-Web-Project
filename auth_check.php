@@ -17,7 +17,7 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity']) >
 $_SESSION['last_activity'] = time();
 
 if (empty($_SESSION['user_id']) || empty($_SESSION['role'])) {
-    header('Location: login.php');
+    header('Location: ../login.php');
     exit();
 }
 
