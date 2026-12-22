@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px 'Segoe UI',Arial,sans-serif;color:#14324a;background:#f4f8f9}
+a{color:#08847f;font-weight:700}
+.auth-split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.brand-panel{background:#0f2c44;color:#fff;padding:48px 8%;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.brand-top{display:flex;gap:12px;align-items:center}
+.brand-badge-box{background:#08847f;border-radius:10px;padding:12px;font-weight:700}
+.brand-name{font-weight:700}
+.brand-caption{font-size:13px;opacity:.75}
+.community-pill{align-self:flex-start;border:1px solid #2c5570;border-radius:20px;padding:6px 14px;font-size:13px}
+.brand-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:0}
+.brand-hero h1 span{display:block;color:#2cc0b4}
+.brand-hero p,.security-box p{opacity:.8;line-height:1.6}
+.security-box{border-top:1px solid #2c5570;padding-top:18px}
+.security-title{font-weight:700}
+.form-panel{display:flex;align-items:center;justify-content:center;padding:32px;background:#fff}
+.form-box{width:100%;max-width:420px}
+.welcome-tag{color:#08847f;font-weight:700;font-size:13px}
+.form-box h2{margin:8px 0;font-size:28px}
+.form-sub{color:#647b8b}
+.field-group,.form-group{margin-bottom:16px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input:not([type=checkbox]),select{width:100%;padding:12px;border:1px solid #cfdde1;border-radius:8px;font:inherit;background:#fff}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:70px!important}
+.toggle-pass-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#08847f;font-weight:700;cursor:pointer}
+.options-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.remember-label{display:flex;gap:8px;margin:0}
+.help-note{color:#647b8b;font-size:13px}
+.btn-signin,.btn-submit{width:100%;padding:13px;border:0;border-radius:8px;background:#08847f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.bottom-register,.register-footer{text-align:center;margin-top:22px;color:#647b8b}
+.auth-alert,.alert-error,.alert-success{padding:12px;border-radius:8px;margin-bottom:16px;background:#f7e2e2;color:#9b2c2c}
+.alert-success{background:#dcf3ee;color:#08706b}
+.register-wrapper{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0f2c44}
+.register-card{background:#fff;border-radius:14px;padding:32px;width:100%;max-width:480px}
+.register-header{text-align:center;margin-bottom:20px}
+.register-header h1{margin:0}
+@media(max-width:800px){.auth-split{grid-template-columns:1fr}.brand-panel{padding:32px 24px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;700&display=swap');
+body{font-family:'DM Sans',Arial,sans-serif}
+h1,h2{font-family:Manrope,Arial,sans-serif;font-weight:500}
+.back{color:#b9c8d4;font-weight:400;text-decoration:none}
+.brand-hero h1 span{color:#0b827e}
+.form-panel{background:#f9fbfc}
+.tabs{display:flex;background:#e9eef0;padding:4px;border-radius:10px;margin:24px 0}
+.tabs button{flex:1;border:0;background:none;padding:13px 4px;border-radius:8px;font:700 13px 'DM Sans',sans-serif;color:#647b8b;cursor:pointer}
+.tabs .on{background:#fff;color:#14324a}
