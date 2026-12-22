@@ -89,7 +89,7 @@ $departments = mysqli_query($conn, "SELECT PTJ.*, COUNT(JOB_POSTING.JobID) AS To
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PTJ Management | Earn &amp; Learn</title>
-
+    <link rel="stylesheet" href="../css/admin.css">
 </head>
 
 <body>
