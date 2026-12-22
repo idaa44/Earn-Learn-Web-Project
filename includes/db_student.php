@@ -8,7 +8,7 @@ date_default_timezone_set('Asia/Kuala_Lumpur');
 
 try {
     $pdo = new PDO(
-        'mysql:host=localhost;port=3306;dbname=earn_and_learn;charset=utf8mb4',
+        'mysql:host=localhost;port=3306;dbname=earn&learndb;charset=utf8mb4',
         'root',
         'abc123',
         [
