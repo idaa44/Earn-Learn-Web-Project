@@ -1,7 +1,6 @@
 <?php
 mysqli_report(MYSQLI_REPORT_OFF);
 
-
 $conn = mysqli_connect("localhost", "root", "abc123", "earn&learndb");
 if (!$conn) {
     die("Database connection failed: " . mysqli_connect_error());
@@ -22,8 +21,12 @@ function clean($conn, $text) {
 // Gets one number from a COUNT query
 function getNumber($conn, $sql) {
     $result = mysqli_query($conn, $sql);
+    if (!$result) {
+        error_log("SQL error in getNumber: " . mysqli_error($conn) . " | Query: " . $sql);
+        return 0;
+    }
     $row = mysqli_fetch_row($result);
-    return (int) $row[0];
+    return $row ? (int) $row[0] : 0;
 }
 
 // Today, Yesterday or a date like 22 May 2025
@@ -40,16 +43,17 @@ function friendlyDate($dateTime) {
 
 // Admin name, initials and unread notifications (top bar and menu)
 $result = mysqli_query($conn, "SELECT * FROM HEPA WHERE HEPAID = $adminId");
-$admin = mysqli_fetch_assoc($result);
-$words = explode(" ", $admin["AdminName"]);
+$admin = $result ? mysqli_fetch_assoc($result) : null;
+$adminName = $admin["AdminName"] ?? "HEPA Admin";
+$words = explode(" ", trim($adminName));
 $initials = strtoupper(substr($words[0], 0, 1));
 if (count($words) > 1) {
-    $initials = $initials . strtoupper(substr($words[1], 0, 1));
+    $initials .= strtoupper(substr($words[1], 0, 1));
 }
 $unread = getNumber($conn, "SELECT COUNT(*) FROM NOTIFICATIONS WHERE HEPAID = $adminId AND ReadStatus = 0");
 
 $students = getNumber($conn, "SELECT COUNT(*) FROM STUDENT");
-$newStudents = getNumber($conn, "SELECT COUNT(*) FROM STUDENT WHERE MONTH(CreatedAt) = MONTH(CURDATE()) AND YEAR(CreatedAt) = YEAR(CURDATE())");
+$newStudents = 0; // Tukar kepada query CreatedAt hanya jika lajur itu sudah wujud dalam table STUDENT
 $ptjReps = getNumber($conn, "SELECT COUNT(*) FROM PTJ_EMPLOYEE");
 $jobs = getNumber($conn, "SELECT COUNT(*) FROM JOB_POSTING");
 $openJobs = getNumber($conn, "SELECT COUNT(*) FROM JOB_POSTING WHERE JobStatus = 'Open'");
@@ -58,8 +62,10 @@ $totalApplications = getNumber($conn, "SELECT COUNT(*) FROM APPLICATION");
 // Applications by status
 $status = array("Pending" => 0, "Approved" => 0, "Rejected" => 0);
 $result = mysqli_query($conn, "SELECT ApplicationStatus, COUNT(*) AS total FROM APPLICATION GROUP BY ApplicationStatus");
-while ($row = mysqli_fetch_assoc($result)) {
-    $status[$row["ApplicationStatus"]] = (int) $row["total"];
+if ($result) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        $status[$row["ApplicationStatus"]] = (int) $row["total"];
+    }
 }
 $maxStatus = max($status);
 if ($maxStatus == 0) {
@@ -69,6 +75,7 @@ if ($maxStatus == 0) {
 // Latest 2 events
 $activity = mysqli_query($conn, "SELECT NotificationTitle, NotificationMessage, NotificationDateTime FROM NOTIFICATIONS WHERE HEPAID = $adminId ORDER BY NotificationDateTime DESC LIMIT 2");
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
