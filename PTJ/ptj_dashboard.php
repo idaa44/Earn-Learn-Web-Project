@@ -1,0 +1,10 @@
+<?php require 'ptj_common.php';
+top('dashboard','PTJ DASHBOARD','Welcome back, '.implode(' ',array_slice(explode(' ',$_SESSION['user_name']??''),0,2)).'.','<a class="btn" href="ptj_job_form.php">+ Create new job</a>','Manage '.shortName().' opportunities and student applications from one place.');
+$j=q("SELECT COUNT(*) t, COALESCE(SUM(JobStatus='Open'),0) o FROM JOB_POSTING WHERE PTJID=?",[$ptj])->fetch();
+$a=q("SELECT COUNT(*) t, COALESCE(SUM(ApplicationStatus='Pending'),0) p FROM APPLICATION JOIN JOB_POSTING USING(JobID) WHERE PTJID=?",[$ptj])->fetch();
+echo '<div class="card dept"><span class="tile">'.icon('profile').'</span><div><small>YOUR REGISTERED PTJ</small><b>'.e($_SESSION['ptj_name']??'').'</b><small>'.e(shortName()).' - Authorised representative account</small></div><span class="badge open">Verified PTJ</span></div><div class="stats">';
+$ic=['jobs','check','users','clock'];$n=0;
+foreach(['Total jobs posted'=>$j['t'],'Active advertisements'=>$j['o'],'Total applications'=>$a['t'],'Pending review'=>$a['p']] as $k=>$v) echo '<div class="card stat"><span class="tile t'.$n.'">'.icon($ic[$n++]).'</span><div>'.$k.'<strong>'.(int)$v.'</strong></div></div>';
+echo '</div><div class="head"><div><h2>Recently received applications</h2><p>Applications for your department’s opportunities</p></div><a class="link" href="ptj_applications.php">Manage all &rarr;</a></div>';
+appTable(q(APPS.' ORDER BY a.ApplicationDate DESC LIMIT 5',[$ptj])->fetchAll());
+bottom();
