@@ -12,7 +12,7 @@ ALTER TABLE `PTJ_EMPLOYEE`
 
 -- 3) Sample data for the new job columns 
 UPDATE `JOB_POSTING` SET
-  `JobCategory`='AJK Program',
+  `JobPosition`='AJK Program',
   `WorkingEndDate`=`WorkingDate`,
   `ApplicationDeadline`=`WorkingDate` - INTERVAL 3 DAY,
   `JobDescription`='Support the promotion, logistics and management of university reading initiatives and literacy awareness programmes.',
@@ -22,7 +22,7 @@ UPDATE `JOB_POSTING` SET
 WHERE `JobID`=1;
 
 UPDATE `JOB_POSTING` SET
-  `JobCategory`='AJK Sukan',
+  `JobPosition`='AJK Sukan',
   `WorkingEndDate`=`WorkingDate`,
   `ApplicationDeadline`=`WorkingDate` - INTERVAL 3 DAY,
   `JobDescription`='Assist with venue preparation, event coordination and participant management for the inter-faculty games.',
@@ -32,7 +32,7 @@ UPDATE `JOB_POSTING` SET
 WHERE `JobID`=2;
 
 UPDATE `JOB_POSTING` SET
-  `JobCategory`='Medical & First Aid',
+  `JobPosition`='Medical & First Aid',
   `WorkingEndDate`=`WorkingDate`,
   `ApplicationDeadline`=`WorkingDate` - INTERVAL 3 DAY,
   `JobDescription`='Provide first-aid support and basic medical assistance during the Colour Fun Run.',
@@ -42,7 +42,7 @@ UPDATE `JOB_POSTING` SET
 WHERE `JobID`=3;
 
 UPDATE `JOB_POSTING` SET
-  `JobCategory`='Campaign & Volunteering',
+  `JobPosition`='Campaign & Volunteering',
   `WorkingEndDate`=`WorkingDate`,
   `ApplicationDeadline`=`WorkingDate` - INTERVAL 3 DAY,
   `JobDescription`='Help run the Go Green campaign activities at the library.',
@@ -52,7 +52,7 @@ UPDATE `JOB_POSTING` SET
 WHERE `JobID`=4;
 
 UPDATE `JOB_POSTING` SET
-  `JobCategory`='Learning Assistant',
+  `JobPosition`='Learning Assistant',
   `WorkingEndDate`=`WorkingDate`,
   `ApplicationDeadline`=`WorkingDate` - INTERVAL 3 DAY,
   `JobDescription`='Assist lecturers and students with learning activities at the faculty.',
