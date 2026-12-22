@@ -2,7 +2,7 @@
 mysqli_report(MYSQLI_REPORT_OFF);
 
 
-$conn = mysqli_connect("localhost", "root", "", "earn_and_learn");
+$conn = mysqli_connect("localhost", "root", "abc123", "earn&learndb");
 if (!$conn) {
     die("Database connection failed: " . mysqli_connect_error());
 }
