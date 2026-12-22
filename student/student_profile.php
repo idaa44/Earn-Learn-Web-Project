@@ -25,7 +25,7 @@ $toast = take_flash();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="../css/portal.css">
+    <link rel="stylesheet" href="../css/student.css">
 </head>
 
 <body data-page="profile" data-toast="<?= e($toast) ?>">
