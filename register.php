@@ -22,7 +22,7 @@ $ptjList = [];
 $formData = [
     'ptj_id' => '',
     'employee_name' => '',
-    'email' => '',
+    'email' => '', 'phone' => '',
 ];
 
 try {
