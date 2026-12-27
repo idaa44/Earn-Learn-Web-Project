@@ -127,7 +127,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error === '') {
         </div>
       <?php endif; ?>
 
-      <form method="POST" action="register.php" novalidate>
+      <div class="auth-split">
+      <aside class="brand-panel">
+        <div>
+          <a class="back-home" href="index.php">&larr; Back to home</a>
+          <div class="brand-top">
+            <div class="brand-badge-box">EL</div>
+            <div>
+              <div class="brand-name">EARN &amp; LEARN</div>
+              <div class="brand-sub">UTeM Student Job Portal</div>
+            </div>
+          </div>
+          <div class="community-pill">UTeM community only</div>
+          <div class="brand-hero">
+            <h1>Campus opportunities, <span>within your reach.</span></h1>
+            <p>A secure, centralised platform connecting UTeM students with trusted part-time roles across university departments.</p>
+          </div>
+        </div>
+        <div class="brand-footer">Secure role-based access</div>
+      </aside>
+
+      <main class="form-panel">
+        <div class="register-card">
+          <div class="welcome-tag">PTJ REGISTRATION</div>
+          <h2 class="auth-title">Register PTJ Staff</h2>
+          <p class="auth-subtitle">Earn &amp; Learn PTJ Portal &mdash; UTeM</p>
+          
+          <form method="POST" action="register.php" novalidate>
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-group">
           <label for="ptj_id">Pusat Tanggungjawab (PTJ)</label>
@@ -197,6 +223,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error === '') {
 
         <button type="submit" class="btn-submit">Register Account</button>
       </form>
+
+        </div>
+      </main>
+    </div>
+
+    
 
       <div class="register-footer">
         <span>Already have an account?</span>
