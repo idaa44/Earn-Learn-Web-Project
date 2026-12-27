@@ -4,7 +4,7 @@
 $host = 'localhost';
 $dbname = 'earn&learndb';
 $username = 'root';
-$password = 'abc123';
+$password = '';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host={$host};dbname={$dbname};charset={$charset}";
