@@ -4,15 +4,7 @@
 $host = 'localhost';
 $dbname = 'earn&learndb';
 $username = 'root';
-<<<<<<< Updated upstream
 $password = '';
-=======
-<<<<<<< Updated upstream
-$password = 'abc123';
-=======
-$password = '';
->>>>>>> Stashed changes
->>>>>>> Stashed changes
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host={$host};dbname={$dbname};charset={$charset}";
