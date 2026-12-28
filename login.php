@@ -6,7 +6,7 @@ require_once __DIR__ . '/config.php';
 $pages = array(
     'student'      => 'student/student_dashboard.php',
     'PTJ_EMPLOYEE' => 'PTJ/ptj_dashboard.php',
-    'HEPA'         => 'HEPA/hepa_dashboard.php'
+    'HEPA'         => 'Admin/admin_dashboard.php'
 );
 
 // accepts a hashed password or a plain one (data.sql has plain passwords)
