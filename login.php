@@ -148,7 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <button type="submit" class="btn-signin">Sign in securely &rarr;</button>
             </form>
 
-            <p class="bottom-register">New PTJ staff? <a href="register.php">Register here</a></p>
+            <p class="bottom-register">New Student / PTJ staff? <a href="register.php">Register here</a></p>
             <p class="bottom-register">Need help accessing your account? Contact <b>HEPA UTeM</b></p>
         </div>
     </main>
