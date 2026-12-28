@@ -171,4 +171,4 @@ $toast = take_flash();
     </script>
 </body>
 
-</html>
+</html>  //
