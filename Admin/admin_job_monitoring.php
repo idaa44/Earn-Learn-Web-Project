@@ -49,7 +49,7 @@ if (count($words) > 1) {
 $unread = getNumber($conn, "SELECT COUNT(*) FROM NOTIFICATIONS WHERE HEPAID = $adminId AND ReadStatus = 0");
 
 // All job advertisements with their PTJ
-$result = mysqli_query($conn, "SELECT JOB_POSTING.*, PTJ.PTJName FROM JOB_POSTING JOIN PTJ ON JOB_POSTING.PTJID = PTJ.PTJID ORDER BY JOB_POSTING.Deadline DESC");
+$result = mysqli_query($conn, "SELECT JOB_POSTING.*, PTJ.PTJName FROM JOB_POSTING JOIN PTJ ON JOB_POSTING.PTJID = PTJ.PTJID ORDER BY JOB_POSTING.ApplicationDeadline DESC");
 $jobList = mysqli_fetch_all($result, MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
@@ -746,9 +746,9 @@ $jobList = mysqli_fetch_all($result, MYSQLI_ASSOC);
                             <?php } ?>
                             <?php foreach ($jobList as $job) { ?>
                             <tr>
-                                <td><span class="name"><?php echo e($job["JobPosition"]); ?></span><span class="small"><?php echo e($job["Category"]); ?></span></td>
+                                <td><span class="name"><?php echo e($job["JobPosition"]); ?></span><span class="small"><?php echo e($job["JobCategory"]); ?></span></td>
                                 <td><?php echo e($job["PTJName"]); ?></td>
-                                <td><?php echo date("j M Y", strtotime($job["Deadline"])); ?></td>
+                                <td><?php echo date("j M Y", strtotime($job["ApplicationDeadline"])); ?></td>
                                 <td><?php echo $job["JobVacancy"]; ?></td>
                                 <td><span class="pill <?php echo strtolower($job["JobStatus"]); ?>"><?php echo e($job["JobStatus"]); ?></span></td>
                                 <td><button type="button" class="btn btn-view" value="<?php echo $job["JobID"]; ?>">View details</button></td>
@@ -774,15 +774,15 @@ $jobList = mysqli_fetch_all($result, MYSQLI_ASSOC);
             </div>
             <div class="popup-body">
                 <p><strong>PTJ department:</strong> <?php echo e($job["PTJName"]); ?></p>
-                <p><strong>Category:</strong> <?php echo e($job["Category"]); ?></p>
+                <p><strong>Category:</strong> <?php echo e($job["JobCategory"]); ?></p>
                 <p><strong>Location:</strong> <?php echo e($job["Location"]); ?></p>
                 <p><strong>Working date:</strong> <?php echo date("j M Y", strtotime($job["WorkingDate"])); ?></p>
                 <p><strong>Schedule:</strong> <?php echo e($job["Schedule"]); ?></p>
                 <p><strong>Payment:</strong> RM <?php echo number_format($job["PaymentPerHour"], 2); ?> per hour</p>
                 <p><strong>Vacancies:</strong> <?php echo $job["JobVacancy"]; ?></p>
-                <p><strong>Application deadline:</strong> <?php echo date("j M Y", strtotime($job["Deadline"])); ?></p>
+                <p><strong>Application deadline:</strong> <?php echo date("j M Y", strtotime($job["ApplicationDeadline"])); ?></p>
                 <p><strong>Status:</strong> <span class="pill <?php echo strtolower($job["JobStatus"]); ?>"><?php echo e($job["JobStatus"]); ?></span></p>
-                <div class="message-box"><?php echo e($job["Description"]); ?></div>
+                <div class="message-box"><?php echo e($job["JobDescription"]); ?></div>
             </div>
             <div class="popup-foot">
                 <button type="button" class="btn-big close-popup">Close</button>

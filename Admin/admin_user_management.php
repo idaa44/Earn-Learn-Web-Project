@@ -894,6 +894,7 @@ $users = mysqli_query($conn, $sql);
                             </tr>
                         </thead>
                         <tbody id="userBody">
+                            <?php if (!$users) { die(mysqli_error($conn)); } ?>
                             <?php while ($row = mysqli_fetch_assoc($users)) { ?>
                             <tr>
                                 <td><span class="name"><?php echo e($row["FullName"]); ?></span><span class="small"><?php echo e($row["Email"]); ?></span></td>
