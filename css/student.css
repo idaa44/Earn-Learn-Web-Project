@@ -206,3 +206,86 @@ dialog { max-height: 90vh; overflow-y: auto; }
   .panel { padding: 16px; }
   .job__foot { gap: 10px; }
 }
+
+/* ================= Gaya ikut Admin ================= */
+:root {
+  --navy: #112a46; --navy-deep: #112a46; --teal: #0f766e; --teal-dark: #0c625b; --mint: #2bb39c;
+  --ink: #0f2238; --muted: #667788; --line: #e3e8ec; --bg: #f2f5f6; --danger: #a32c2c;
+  --tint-teal: #d9f1ea; --tint-blue: #e6ebf2; --tint-amber: #fdf0d2; --tint-green: #d9f1ea;
+  --font: Arial, Helvetica, sans-serif;
+}
+body { line-height: 1.6; }
+.app { grid-template-columns: 260px minmax(0, 1fr); }
+
+/* Sidebar */
+.sidebar { background: #112a46; color: #c3d0de; padding: 0 14px 16px; }
+.logo { margin: 0 -14px; padding: 20px; border-bottom: 1px solid #1f3a58; }
+.logo__icon { width: 38px; height: 38px; border-radius: 10px; background: #17806f; }
+.logo b { font-size: 15px; }
+.logo small { font-size: 11px; color: #8da2b8; }
+.side-label { margin: 0; padding: 26px 10px 10px; font-size: 11px; letter-spacing: 1px; color: #8da2b8; }
+.nav { gap: 6px; }
+.nav a { gap: 14px; padding: 12px; border-radius: 9px; border-left: 3px solid transparent; font-size: 14px; font-weight: bold; }
+.nav a:hover { background: #1a3552; }
+.nav a.active { background: #173a5a; border-left-color: #2bb39c; font-weight: bold; }
+.nav .count, .bell em { background: #6f5aa8; }
+.side-foot { border-top-color: #1f3a58; }
+.side-foot a { font-size: 14px; font-weight: bold; }
+
+/* Top bar */
+.topbar { height: 68px; padding: 0 40px; }
+.topbar .uni { font-size: 13px; }
+.bell { width: 50px; height: 50px; border-radius: 12px; }
+.avatar { width: 42px; height: 42px; font-size: 13px; }
+.avatar--lg { width: 90px; height: 90px; font-size: 28px; }
+.user b { font-size: 14px; }
+.user small { font-size: 12px; }
+
+/* Kandungan */
+.content { max-width: none; padding: 44px 40px 60px; }
+.eyebrow { margin-bottom: 12px; font-size: 12px; letter-spacing: 1px; }
+.page-head { align-items: flex-start; margin-bottom: 32px; }
+h1 { font-size: 34px; font-weight: normal; letter-spacing: 0; }
+.sub { font-size: 16px; }
+.card { border-radius: 16px; }
+.stats { gap: 20px; }
+.stat { gap: 16px; padding: 28px; }
+.stat__icon { width: 48px; height: 48px; border-radius: 12px; }
+.stat small { font-size: 12px; font-weight: bold; }
+.stat strong { font-size: 30px; font-weight: bold; }
+.stat div span { font-size: 11px; }
+.grid-2 { gap: 24px; }
+.panel, .profile__main { padding: 28px; }
+.panel h2, .head h3 { font-size: 19px; font-weight: normal; }
+.panel .sub { font-size: 12px; }
+
+/* Butang, borang, status */
+.btn { border-radius: 8px; font-size: 12px; font-weight: bold; }
+.btn--ghost { color: var(--teal); border-color: #cfd8df; }
+.btn--ghost:hover { background: #f4f8f8; }
+.field { height: 48px; border-color: #cfd8df; border-radius: 10px; }
+.field input, .field select { font-size: 14px; }
+.pill { padding: 6px 14px; font-size: 12px; font-weight: bold; }
+.pill--pending { color: #8a5b06; }
+.pill--approved { color: #0f766e; }
+.pill--rejected { background: #fbe2e2; }
+
+/* Senarai dan jadual */
+.trow { padding: 18px 20px; font-size: 14px; color: #445568; }
+.trow.thead { font-size: 11px; letter-spacing: 1px; }
+.tjob b, .opp__body b { font-size: 14px; color: var(--ink); }
+.job h3 { font-size: 17px; font-weight: normal; }
+.job p, .meta, .opp__body .dept { font-size: 12px; }
+.note { padding: 22px 24px; }
+.note .dot { width: 40px; height: 40px; border-radius: 10px; }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .topbar, .content { padding-left: 18px; padding-right: 18px; }
+  .content { padding-top: 32px; }
+}
+@media (max-width: 520px) {
+  h1 { font-size: 26px; }
+  .panel, .profile__main, .note { padding: 16px; }
+  .trow { padding: 16px; }
+}

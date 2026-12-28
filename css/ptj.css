@@ -33,3 +33,65 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ba
 @media(max-width:860px){
 body{display:block}aside{width:100%;padding:10px}aside nav{display:flex;flex-wrap:wrap}aside nav a{white-space:nowrap}.ws,.brand{display:none}
 section{padding:16px}header{padding:10px 16px}.user span:not(.avatar){display:none}.grid,.profile{grid-template-columns:1fr}}
+
+
+/* ================= Gaya ikut Admin ================= */
+body{font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:#0f2238}
+h1{font-size:34px;font-weight:normal;margin-bottom:10px}
+h2{font-size:19px;font-weight:normal}
+
+/* Sidebar */
+aside{width:260px;background:#112a46;color:#c3d0de;padding:0 14px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{margin:0 -14px;padding:20px;border-bottom:1px solid #1f3a58;color:#fff}
+.brand small{font-size:11px;color:#8da2b8}
+.ws{font-size:11px;letter-spacing:1px;color:#8da2b8;opacity:1}
+aside nav a,.out a{gap:14px;padding:12px;margin-bottom:6px;border-radius:9px;border-left:3px solid transparent;color:#c3d0de;font-size:14px;font-weight:bold}
+aside nav a:hover,.out a:hover{background:#1a3552}
+aside nav a.on{background:#173a5a;border-left-color:#2bb39c;color:#fff}
+.out{border-top:1px solid #1f3a58;padding-top:16px}
+aside i,.bell i{margin-left:auto;background:#6f5aa8;color:#fff}
+
+/* Top bar */
+header{min-height:68px;padding:8px 40px;border-bottom-color:#e3e8ec}
+.avatar{width:42px;height:42px;background:#d9f1ea;color:#0f766e;font-size:13px}
+.avatar.big{width:90px;height:90px;font-size:28px}
+
+/* Kandungan */
+section{padding:44px 40px 60px}
+.head{align-items:flex-start;gap:20px;margin-bottom:32px}
+.eyebrow{font-size:12px;letter-spacing:1px;margin-bottom:12px}
+.card{border-color:#e3e8ec;border-radius:16px;padding:24px;margin-bottom:20px}
+.stats{gap:20px}
+.stat{gap:16px;padding:28px}
+.stat strong{font-size:30px;line-height:1.3}
+.tile{padding:14px;border-radius:12px;background:#d9f1ea;color:#0f766e}
+.t2{background:#e6ebf2;color:#34495e}.t3{background:#fdf0d2;color:#b9770e}
+
+/* Butang, borang, status */
+.btn{padding:10px 16px;font-size:12px;font-weight:bold;background:#0f766e}
+.btn:hover:not(:disabled){background:#0c625b}
+.btn.ghost{background:#fff;color:#0f766e;border-color:#cfd8df}
+.btn.ghost:hover:not(:disabled){background:#f4f8f8}
+.btn.ghost.red,.btn.red{background:#fff;color:#a32c2c;border-color:#efc4c4}
+input,select,textarea{font-size:14px;padding:13px 14px;border-color:#cfd8df;border-radius:10px}
+input[type=checkbox],input[type=radio]{padding:0}
+.badge{display:inline-block;padding:6px 14px;font-size:12px;font-weight:bold}
+.badge.open,.badge.approved,.badge.new{background:#d9f1ea;color:#0f766e}
+.badge.pending{background:#fdf0d2;color:#8a5b06}
+.badge.rejected{background:#fbe2e2;color:#a32c2c}
+.badge.closed{background:#e8edf0;color:#667788}
+.flash{background:#d9f1ea;color:#0f766e;padding:12px 16px;border-radius:10px}
+.flash.error{background:#fbe2e2;color:#a32c2c}
+
+/* Jadual */
+th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#667788;padding:18px 20px;border-bottom-color:#e3e8ec}
+td{font-size:14px;color:#445568;padding:18px 20px;border-bottom-color:#e3e8ec}
+tbody tr:last-child td{border-bottom:none}
+
+@media(max-width:860px){
+aside{width:100%;position:static;height:auto;padding:10px}
+.out{margin-top:8px}
+header{padding:10px 18px}
+section{padding:32px 18px}
+h1{font-size:26px}
+}
