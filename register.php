@@ -109,133 +109,122 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error === '') {
   <link rel="stylesheet" href="css/auth.css">
 </head>
 <body>
-  <main class="register-wrapper">
-    <section class="register-card">
-      <div class="register-header">
-        <h1>Register PTJ Staff</h1>
-        <p>Earn &amp; Learn PTJ Portal — UTeM</p>
-      </div>
-
-      <?php if ($error !== ''): ?>
-        <div class="alert-error"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
-      <?php endif; ?>
-
-      <?php if ($success !== ''): ?>
-        <div class="alert-success">
-          <?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?>
-          <a href="login.php">Go to Login</a>
+  <div class="auth-split">
+    <aside class="brand-panel">
+      <div>
+        <a class="back-home" href="index.php">&larr; Back to home</a>
+        <div class="brand-top">
+          <div class="brand-badge-box">EL</div>
+          <div>
+            <div class="brand-name">EARN &amp; LEARN</div>
+            <div class="brand-sub">UTeM Student Job Portal</div>
+          </div>
         </div>
-      <?php endif; ?>
+        <div class="community-pill">UTeM community only</div>
+        <div class="brand-hero">
+          <h1>Campus opportunities, <span>within your reach.</span></h1>
+          <p>A secure, centralised platform connecting UTeM students with trusted part-time roles across university departments.</p>
+        </div>
+      </div>
+      <div class="brand-footer">Secure role-based access</div>
+    </aside>
 
-      <div class="auth-split">
-      <aside class="brand-panel">
-        <div>
-          <a class="back-home" href="index.php">&larr; Back to home</a>
-          <div class="brand-top">
-            <div class="brand-badge-box">EL</div>
-            <div>
-              <div class="brand-name">EARN &amp; LEARN</div>
-              <div class="brand-sub">UTeM Student Job Portal</div>
+    <main class="form-panel">
+      <div class="form-box">
+        <div class="welcome-tag">PTJ REGISTRATION</div>
+        <h2 class="auth-title">Register PTJ Staff</h2>
+        <p class="auth-subtitle">Earn &amp; Learn PTJ Portal &mdash; UTeM</p>
+
+        <?php if ($error !== ''): ?>
+          <div class="alert-error"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
+        <?php endif; ?>
+
+        <?php if ($success !== ''): ?>
+          <div class="alert-success">
+            <?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?>
+            <a href="login.php">Go to Login</a>
+          </div>
+        <?php endif; ?>
+
+        <form method="POST" action="register.php" novalidate>
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+
+          <div class="form-group">
+            <label for="ptj_id">Pusat Tanggungjawab (PTJ)</label>
+            <select id="ptj_id" name="ptj_id" required>
+              <option value="">-- Choose PTJ --</option>
+              <?php foreach ($ptjList as $ptj): ?>
+                <option
+                  value="<?= (int) $ptj['PTJID'] ?>"
+                  <?= (string) $formData['ptj_id'] === (string) $ptj['PTJID'] ? 'selected' : '' ?>
+                >
+                  <?= htmlspecialchars($ptj['PTJName'], ENT_QUOTES, 'UTF-8') ?>
+                </option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="employee_name">Staff Full Name</label>
+            <input
+              type="text"
+              id="employee_name"
+              name="employee_name"
+              value="<?= htmlspecialchars($formData['employee_name'], ENT_QUOTES, 'UTF-8') ?>"
+              placeholder="Contoh: Nurul Huda binti Ahmad"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">PTJ Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="<?= htmlspecialchars($formData['email'], ENT_QUOTES, 'UTF-8') ?>"
+              placeholder="contoh@utem.edu.my"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+                required
+              >
+              <button type="button" class="toggle-pass-btn" id="togglePassword">Show</button>
             </div>
           </div>
-          <div class="community-pill">UTeM community only</div>
-          <div class="brand-hero">
-            <h1>Campus opportunities, <span>within your reach.</span></h1>
-            <p>A secure, centralised platform connecting UTeM students with trusted part-time roles across university departments.</p>
+
+          <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input
+              type="password"
+              id="confirm_password"
+              name="confirm_password"
+              placeholder="Retype your password"
+              autocomplete="new-password"
+              required
+            >
           </div>
+
+          <button type="submit" class="btn-submit">Register Account</button>
+        </form>
+
+        <div class="auth-meta">
+          <span>Already have an account?</span>
+          <a href="login.php">Log in here</a>
         </div>
-        <div class="brand-footer">Secure role-based access</div>
-      </aside>
-
-      <main class="form-panel">
-        <div class="register-card">
-          <div class="welcome-tag">PTJ REGISTRATION</div>
-          <h2 class="auth-title">Register PTJ Staff</h2>
-          <p class="auth-subtitle">Earn &amp; Learn PTJ Portal &mdash; UTeM</p>
-          
-          <form method="POST" action="register.php" novalidate>
-        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-        <div class="form-group">
-          <label for="ptj_id">Pusat Tanggungjawab (PTJ)</label>
-          <select id="ptj_id" name="ptj_id" required>
-            <option value="">-- Choose PTJ --</option>
-            <?php foreach ($ptjList as $ptj): ?>
-              <option
-                value="<?= (int) $ptj['PTJID'] ?>"
-                <?= (string) $formData['ptj_id'] === (string) $ptj['PTJID'] ? 'selected' : '' ?>
-              >
-                <?= htmlspecialchars($ptj['PTJName'], ENT_QUOTES, 'UTF-8') ?>
-              </option>
-            <?php endforeach; ?>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="employee_name">Staff Full Name</label>
-          <input
-            type="text"
-            id="employee_name"
-            name="employee_name"
-            value="<?= htmlspecialchars($formData['employee_name'], ENT_QUOTES, 'UTF-8') ?>"
-            placeholder="Contoh: Nurul Huda binti Ahmad"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="email"> PTJ Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value="<?= htmlspecialchars($formData['email'], ENT_QUOTES, 'UTF-8') ?>"
-            placeholder="contoh@utem.edu.my"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="password">Password</label>
-          <div class="password-wrap">
-          <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="At least 8 characters"
-            autocomplete="new-password"
-            required
-          >
-          <button type="button" class="toggle-pass-btn" id="togglePassword">Show</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="confirm_password">Confirm Password</label>
-          <input
-            type="password"
-            id="confirm_password"
-            name="confirm_password"
-            placeholder="Retype your password"
-            autocomplete="new-password"
-            required
-          >
-        </div>
-
-        <button type="submit" class="btn-submit">Register Account</button>
-      </form>
-
-        </div>
-      </main>
-    </div>
-
-    
-
-      <div class="register-footer">
-        <span>Already have an account?</span>
-        <a href="login.php">Log in here</a>
       </div>
-    </section>
-  </main>
+    </main>
+  </div>
 
   <script src="login.js"></script>
 </body>
