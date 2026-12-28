@@ -19,12 +19,15 @@ INSERT INTO `PTJ_EMPLOYEE` (`PTJEmployeeID`, `PTJID`, `PTJEmployeeName`, `Email`
             (2, 2, 'En. Salman Osman', 'salman.osman@utem.edu.my', '012-3456790', '$2y$10$q6TCyVVotMGSVtDBTlMaG.kJ3K4GJOJmz6JI08tApm00bQZVyweTe', 'PLH'),
             (3, 3, 'En. Hakim Zainal', 'hakim.zainal@utem.edu.my', '012-3456791', '$2y$10$q6TCyVVotMGSVtDBTlMaG.kJ3K4GJOJmz6JI08tApm00bQZVyweTe', 'PSU');
 
-INSERT INTO `JOB_POSTING` (`JobID`, `PTJID`, `JobPosition`, `Location`, `WorkingDate`, `Schedule`, `PaymentPerHour`, `JobVacancy`, `JobStatus`) 
-    VALUES  (1, 1, 'AJK Program UTeM Membaca', 'AJK Program', 'Support the reading campaign.', 'Perpustakaan Laman Hikmah', '2027-03-10', '2027-02-20', 'Wed, 9:00 AM - 12:00 PM', 6.00, 2, 'Open'),
-            (2, 1, 'AJK Program Colour Fun Run (Medic)', 'Medical & First Aid', 'Provide first-aid support.', 'Fakulti Teknologi Kejuruteraan Mekanikal', '2027-03-15', '2027-02-20', 'Mon, 9:00 AM - 1:00 PM', 6.00, 2, 'Open'),
-            (3, 2, 'Pembantu Perpustakaan', 'Learning Assistant', 'Help students and arrange books.', 'Perpustakaan Laman Hikmah', '2027-03-20', '2027-02-25', 'Sat, 10:00 AM - 2:00 PM', 6.00, 10, 'Open'),
-            (4, 3, 'AJK Sukan Antara Fakulti', 'AJK Sukan', 'Prepare venues and guide teams.', 'Pusat Sukan', '2027-03-12', '2027-02-22', 'Fri, 9:00 AM - 12:00 PM', 6.00, 3, 'Open'),
-            (5, 3, 'AJK Program Go Green', 'Campaign & Volunteering', 'Help run the campaign.', 'Pusat Sukan', '2027-01-08', '2026-12-20', 'Fri, 2:00 PM - 5:00 PM', 6.00, 1, 'Closed');
+INSERT INTO `JOB_POSTING` (
+  `JobID`, `PTJID`, `JobPosition`, `JobCategory`, `JobDescription`,
+  `Location`, `WorkingDate`, `ApplicationDeadline`, `Schedule`,
+  `PaymentPerHour`, `JobVacancy`, `JobStatus`
+) VALUES (1, 1, 'AJK Program UTeM Membaca', 'AJK Program', 'Support the reading campaign.', 'Perpustakaan Laman Hikmah', '2027-03-10', '2027-02-20', 'Wed, 9:00 AM - 12:00 PM', 6.00, 2, 'Open'),
+        (2, 1, 'AJK Program Colour Fun Run (Medic)', 'Medical & First Aid', 'Provide first-aid support.', 'Fakulti Teknologi Kejuruteraan Mekanikal', '2027-03-15', '2027-02-20', 'Mon, 9:00 AM - 1:00 PM', 6.00, 2, 'Open'),
+        (3, 2, 'Pembantu Perpustakaan', 'Learning Assistant', 'Help students and arrange books.', 'Perpustakaan Laman Hikmah', '2027-03-20', '2027-02-25', 'Sat, 10:00 AM - 2:00 PM', 6.00, 10, 'Open'),
+        (4, 3, 'AJK Sukan Antara Fakulti', 'AJK Sukan', 'Prepare venues and guide teams.', 'Pusat Sukan', '2027-03-12', '2027-02-22', 'Fri, 9:00 AM - 12:00 PM', 6.00, 3, 'Open'),
+        (5, 3, 'AJK Program Go Green', 'Campaign & Volunteering', 'Help run the campaign.', 'Pusat Sukan', '2027-01-08', '2026-12-20', 'Fri, 2:00 PM - 5:00 PM', 6.00, 1, 'Closed');
 
 INSERT INTO `APPLICATION` (`ApplicationID`, `StudentMatric`, `JobID`, `ApplicationDate`, `ApplicationStatus`, `ApplicationDescription`) 
     VALUES  (1, 'D032310245', 1, '2026-12-20 10:15:00', 'Pending', 'Tersedia pada waktu pagi sebelum kelas petang.'),
