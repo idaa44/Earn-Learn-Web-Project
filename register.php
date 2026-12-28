@@ -3,16 +3,28 @@ session_start();
 require_once __DIR__ . '/config.php';
 
 // Redirect if already signed in as PTJ staff
-if (
-    isset($_SESSION['user_role'], $_SESSION['ptj_employee_id'], $_SESSION['ptj_id'])
-    && $_SESSION['user_role'] === 'PTJ_EMPLOYEE'
-) {
-    header('Location: PTJ/ptj_dashboard.php');
-    exit;
+if (isset($_SESSION['user_role'])) {
+  if ($_SESSION['user_role'] === 'PTJ_EMPLOYEE' && isset($_SESSION['ptj_employee_id'], $_SESSION['ptj_id'])) {
+      header('Location: PTJ/ptj_dashboard.php');
+      exit;
+  }
+  if ($_SESSION['user_role'] === 'STUDENT' && isset($_SESSION['student_id'])) {
+      header('Location: student/student_dashboard.php');
+      exit;
+  }
+  if ($_SESSION['user_role'] === 'HEPA' && isset($_SESSION['hepa_id'])) {
+      header('Location: Admin/admin_dashboard.php');
+      exit;
+  }
 }
-
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$allowedRoles = ['STUDENT', 'PTJ_EMPLOYEE', 'HEPA'];
+$role = $_POST['role'] ?? ($_GET['role'] ?? 'STUDENT');
+if (!in_array($role, $allowedRoles, true)) {
+    $role = 'STUDENT';
 }
 
 $error = '';
@@ -21,7 +33,8 @@ $ptjList = [];
 
 $formData = [
     'ptj_id' => '',
-    'employee_name' => '',
+    'student_no' => '',
+    'full_name' => '',
     'email' => '', 'phone' => '',
 ];
 
@@ -36,14 +49,23 @@ try {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error === '') {
     $postedToken = $_POST['csrf_token'] ?? '';
     $formData['ptj_id'] = trim($_POST['ptj_id'] ?? '');
-    $formData['employee_name'] = trim($_POST['employee_name'] ?? '');
+    $formData['student_no'] = strtoupper(trim($_POST['student_no'] ?? ''));
+    $formData['full_name'] = trim($_POST['full_name'] ?? '');
     $formData['email'] = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
 
+    $missingRequired =
+        $formData['full_name'] === '' ||
+        $formData['email'] === '' ||
+        $password === '' ||
+        $confirmPassword === '' ||
+        ($role === 'PTJ_EMPLOYEE' && $formData['ptj_id'] === '') ||
+        ($role === 'STUDENT' && $formData['student_no'] === '');
+
     if (!hash_equals($_SESSION['csrf_token'], $postedToken)) {
         $error = 'Invalid request token. Please refresh and try again.';
-    } elseif ($formData['ptj_id'] === '' || $formData['employee_name'] === '' || $formData['email'] === '' || $password === '' || $confirmPassword === '') {
+    } elseif ($missingRequired) {
         $error = 'Please fill in all required fields.';
     } elseif (!filter_var($formData['email'], FILTER_VALIDATE_EMAIL)) {
         $error = 'Invalid email format.';
@@ -53,8 +75,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error === '') {
         $error = 'Password and confirmation password do not match.';
     } else {
         try {
+          $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-            // Confirm selected PTJ exists
+          if ($role === 'PTJ_EMPLOYEE') {
             $ptjCheck = $pdo->prepare("SELECT `PTJID` FROM `PTJ` WHERE `PTJID` = :ptj_id LIMIT 1");
             $ptjCheck->execute([':ptj_id' => (int) $formData['ptj_id']]);
 
@@ -69,43 +92,122 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error === '') {
             if ($checkStmt->fetch()) {
                 $error = 'This email is already registered in the PTJ system.';
             } else {
-                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
                 $insertStmt = $pdo->prepare("
                     INSERT INTO `PTJ_EMPLOYEE` (`PTJID`, `PTJEmployeeName`, `Email`, `Password`)
                     VALUES (:ptj_id, :employee_name, :email, :password)
                 ");
                 $insertStmt->execute([
                     ':ptj_id' => (int) $formData['ptj_id'],
-                    ':employee_name' => $formData['employee_name'],
+                    ':employee_name' => $formData['full_name'],
                     ':email' => $formData['email'],
                     ':password' => $hashedPassword,
                 ]);
-
                 // Rotate CSRF token after successful registration
                 $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
-                $success = 'Registration successful! You can now log in.';
-                $formData = [
-                    'ptj_id' => '',
-                    'employee_name' => '',
-                    'email' => '',
-                ];
+                $success = 'PTJ Staff registration successful! You can now log in.';         
               }
+            }
+          } elseif ($role === 'STUDENT') {
+                // Semak & sesuaikan nama table/column STUDENT jika berbeza dalam earn&learndb
+                $checkStmt = $pdo->prepare("
+                    SELECT `StudentMatric` FROM `STUDENT`
+                    WHERE `Email` = :email OR `StudentMatric` = :matric_no
+                    LIMIT 1
+                ");
+                $checkStmt->execute([
+                    ':email'     => $formData['email'],
+                    ':matric_no' => $formData['student_no'],
+                ]);
+
+                if ($checkStmt->fetch()) {
+                    $error = 'This student email or ID is already registered.';
+                } else {
+                    $insertStmt = $pdo->prepare("
+                        INSERT INTO `STUDENT` (`StudentMatric`, `StudentName`, `Email`, `Password`)
+                        VALUES (:matric_no, :student_name, :email, :password)
+                    ");
+                    $insertStmt->execute([
+                        ':matric_no'    => $formData['student_no'],
+                        ':student_name' => $formData['full_name'],
+                        ':email'        => $formData['email'],
+                        ':password'     => $hashedPassword,
+                    ]);
+                    $success = 'Student registration successful! You can now log in.';
+                }
+            } else {
+                // Semak & sesuaikan nama table/column HEPA_ADMIN jika berbeza dalam earn&learndb
+                $checkStmt = $pdo->prepare("SELECT `HEPAID` FROM `HEPA` WHERE `Email` = :email LIMIT 1");
+                $checkStmt->execute([':email' => $formData['email']]);
+
+                if ($checkStmt->fetch()) {
+                    $error = 'This HEPA Admin email is already registered.';
+                } else {
+                    $insertStmt = $pdo->prepare("
+                        INSERT INTO `HEPA` (`AdminName`, `Email`, `Password`)
+                        VALUES (:admin_name, :email, :password)
+                    ");
+                    $insertStmt->execute([
+                        ':admin_name' => $formData['full_name'],
+                        ':email'      => $formData['email'],
+                        ':password'   => $hashedPassword,
+                    ]);
+                    $success = 'HEPA Admin registration successful! You can now log in.';
+                }
+            }
+        
+            if ($error === '' && $success !== '') {
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+                $formData = [
+                    'ptj_id'     => '',
+                    'student_no' => '',
+                    'full_name'  => '',
+                    'email'      => '',
+                ];
             }
         } catch (PDOException $e) {
             error_log('Register PTJ staff error: ' . $e->getMessage());
             $error = 'Error occurred while saving registration record.';
-        }
+    
+            }
     }
 }
+
+$roleMeta = [
+    'STUDENT' => [
+        'tag'      => 'STUDENT REGISTRATION',
+        'heading'  => 'Register Student',
+        'subtitle' => 'Earn & Learn Student Portal — UTeM',
+        'nameLbl'  => 'Student Full Name',
+        'namePh'   => 'Contoh: Nur Inas binti Tazaruddin',
+        'emailLbl' => 'UTeM Student Email',
+    ],
+    'PTJ_EMPLOYEE' => [
+        'tag'      => 'PTJ REGISTRATION',
+        'heading'  => 'Register PTJ Staff',
+        'subtitle' => 'Earn & Learn PTJ Portal — UTeM',
+        'nameLbl'  => 'Staff Full Name',
+        'namePh'   => 'Contoh: Nurul Huda binti Ahmad',
+        'emailLbl' => 'PTJ Email',
+    ],
+    'HEPA' => [
+        'tag'      => 'HEPA REGISTRATION',
+        'heading'  => 'Register HEPA Admin',
+        'subtitle' => 'Earn & Learn Admin Portal — UTeM',
+        'nameLbl'  => 'Admin Full Name',
+        'namePh'   => 'Contoh: Ahmad bin Razak',
+        'emailLbl' => 'HEPA Email',
+    ],
+];
+$meta = $roleMeta[$role];
+
 ?>
 <!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register PTJ Staff Account — Earn &amp; Learn UTeM</title>
+  <title>Register Account — Earn &amp; Learn UTeM</title>
   <link rel="stylesheet" href="css/auth.css">
 </head>
 <body>
@@ -131,9 +233,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error === '') {
 
     <main class="form-panel">
       <div class="form-box">
-        <div class="welcome-tag">PTJ REGISTRATION</div>
-        <h2 class="auth-title">Register PTJ Staff</h2>
-        <p class="auth-subtitle">Earn &amp; Learn PTJ Portal &mdash; UTeM</p>
+        <div class="welcome-tag" id="roleTag"><?= htmlspecialchars($meta['tag'], ENT_QUOTES, 'UTF-8') ?></div>
+        <h2 class="auth-title" id="roleHeading"><?= htmlspecialchars($meta['heading'], ENT_QUOTES, 'UTF-8') ?></h2>
+        <p class="auth-subtitle" id="roleSubtitle"><?= htmlspecialchars($meta['subtitle'], ENT_QUOTES, 'UTF-8') ?></p>
 
         <?php if ($error !== ''): ?>
           <div class="alert-error"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
@@ -146,38 +248,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error === '') {
           </div>
         <?php endif; ?>
 
+        <div class="tabs" role="tablist" aria-label="Account role">
+          <button type="button" data-role="STUDENT" class="<?= $role === 'STUDENT' ? 'on' : '' ?>">Student</button>
+          <button type="button" data-role="PTJ_EMPLOYEE" class="<?= $role === 'PTJ_EMPLOYEE' ? 'on' : '' ?>">PTJ Staff</button>
+          <button type="button" data-role="HEPA" class="<?= $role === 'HEPA' ? 'on' : '' ?>">HEPA Admin</button>
+        </div>
+
         <form method="POST" action="register.php" novalidate>
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+          <input type="hidden" name="role" id="roleInput" value="<?= htmlspecialchars($role, ENT_QUOTES, 'UTF-8') ?>">
 
-          <div class="form-group">
+          <div class="form-group" id="studentNoGroup" <?= ($role ?? '') !== 'STUDENT' ? 'hidden' : '' ?>>
+            <label for="student_no">Student ID / Matric No</label>
+            <input
+              type="text"
+              id="student_no"
+              name="student_no"
+              value="<?= htmlspecialchars($formData['student_no'], ENT_QUOTES, 'UTF-8') ?>"
+              placeholder="Contoh: D032510410"
+            >
+          </div>
+
+          <div class="form-group" id="ptjGroup" <?= ($role ?? '') !== 'PTJ_EMPLOYEE' ? 'hidden' : '' ?>>
             <label for="ptj_id">Pusat Tanggungjawab (PTJ)</label>
-            <select id="ptj_id" name="ptj_id" required>
+            <select id="ptj_id" name="ptj_id">
               <option value="">-- Choose PTJ --</option>
               <?php foreach ($ptjList as $ptj): ?>
-                <option
-                  value="<?= (int) $ptj['PTJID'] ?>"
-                  <?= (string) $formData['ptj_id'] === (string) $ptj['PTJID'] ? 'selected' : '' ?>
-                >
-                  <?= htmlspecialchars($ptj['PTJName'], ENT_QUOTES, 'UTF-8') ?>
+                <?php
+                  $ptjId = (int) ($ptj['PTJID'] ?? 0);
+                  $ptjName = (string) ($ptj['PTJName'] ?? '');
+                  $selectedId = (string) ($formData['ptj_id'] ?? '');
+                ?>
+                <option value="<?= $ptjId ?>" <?= $selectedId === (string) $ptjId ? 'selected' : '' ?>>
+                  <?= htmlspecialchars($ptjName, ENT_QUOTES, 'UTF-8') ?>
                 </option>
               <?php endforeach; ?>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="employee_name">Staff Full Name</label>
+            <label for="full_name" id="nameLabel"><?= htmlspecialchars($meta['nameLbl'], ENT_QUOTES, 'UTF-8') ?></label>
             <input
               type="text"
-              id="employee_name"
-              name="employee_name"
-              value="<?= htmlspecialchars($formData['employee_name'], ENT_QUOTES, 'UTF-8') ?>"
-              placeholder="Contoh: Nurul Huda binti Ahmad"
+              id="full_name"
+              name="full_name"
+              value="<?= htmlspecialchars($formData['full_name'], ENT_QUOTES, 'UTF-8') ?>"
+              placeholder="<?= htmlspecialchars($meta['namePh'], ENT_QUOTES, 'UTF-8') ?>"
               required
             >
           </div>
 
           <div class="form-group">
-            <label for="email">PTJ Email</label>
+            <label for="email" id="emailLabel"><?= htmlspecialchars($meta['emailLbl'], ENT_QUOTES, 'UTF-8') ?></label>
             <input
               type="email"
               id="email"
@@ -226,6 +348,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error === '') {
     </main>
   </div>
 
-  <script src="login.js"></script>
+  <script>
+    const roleConfig = {
+      STUDENT: {
+        tag: 'STUDENT REGISTRATION',
+        heading: 'Register Student',
+        subtitle: 'Earn & Learn Student Portal — UTeM',
+        nameLbl: 'Student Full Name',
+        namePh: 'Contoh: Nur Inas binti Tazaruddin',
+        emailLbl: 'UTeM Student Email'
+      },
+      PTJ_EMPLOYEE: {
+        tag: 'PTJ REGISTRATION',
+        heading: 'Register PTJ Staff',
+        subtitle: 'Earn & Learn PTJ Portal — UTeM',
+        nameLbl: 'Staff Full Name',
+        namePh: 'Contoh: Nurul Huda binti Ahmad',
+        emailLbl: 'PTJ Email'
+      },
+      HEPA: {
+        tag: 'HEPA REGISTRATION',
+        heading: 'Register HEPA Admin',
+        subtitle: 'Earn & Learn Admin Portal — UTeM',
+        nameLbl: 'Admin Full Name',
+        namePh: 'Contoh: Ahmad bin Razak',
+        emailLbl: 'HEPA Email'
+      }
+    };
+
+    const tabs = document.querySelectorAll('.tabs button[data-role]');
+    const roleInput = document.getElementById('roleInput');
+    const ptjGroup = document.getElementById('ptjGroup');
+    const studentNoGroup = document.getElementById('studentNoGroup');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const r = btn.dataset.role;
+        roleInput.value = r;
+        tabs.forEach((b) => b.classList.toggle('on', b === btn));
+
+        ptjGroup.hidden = r !== 'PTJ_EMPLOYEE';
+        studentNoGroup.hidden = r !== 'STUDENT';
+
+        const cfg = roleConfig[r];
+        document.getElementById('roleTag').textContent = cfg.tag;
+        document.getElementById('roleHeading').textContent = cfg.heading;
+        document.getElementById('roleSubtitle').textContent = cfg.subtitle;
+        document.getElementById('nameLabel').textContent = cfg.nameLbl;
+        document.getElementById('full_name').placeholder = cfg.namePh;
+        document.getElementById('emailLabel').textContent = cfg.emailLbl;
+      });
+    });
+
+    const toggleBtn = document.getElementById('togglePassword');
+    const passInput = document.getElementById('password');
+    if (toggleBtn && passInput) {
+      toggleBtn.addEventListener('click', () => {
+        const isPass = passInput.type === 'password';
+        passInput.type = isPass ? 'text' : 'password';
+        toggleBtn.textContent = isPass ? 'Hide' : 'Show';
+      });
+    }
+  </script>
 </body>
 </html>
